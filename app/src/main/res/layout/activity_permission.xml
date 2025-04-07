@@ -5,6 +5,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:padding="16dp"
+    android:layout_marginBottom="10dp"
+    android:fitsSystemWindows="true"
     tools:context=".TermConditions"
     android:background="@color/white">
 

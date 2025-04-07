@@ -48,7 +48,6 @@
             android:layout_height="145dp"
             app:cardMaxElevation="12dp"
             app:cardElevation="8dp"
-
             android:layout_marginLeft="20dp"
             android:layout_marginRight="20dp"
             app:cardCornerRadius="30dp">
@@ -108,17 +107,16 @@
 
                 <com.airbnb.lottie.LottieAnimationView
                     android:id="@+id/logoanimation1"
-                    android:layout_width="180dp"
+                    android:layout_width="170dp"
                     android:layout_height="170dp"
-                    android:layout_marginStart="170dp"
-
-
+                    android:layout_marginStart="180dp"
+                    android:layout_alignParentEnd="true"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:lottie_autoPlay="true"
                     app:lottie_loop="true"
-                    app:lottie_rawRes="@raw/weather1" />
+                    app:lottie_rawRes="@raw/summerweather" />
             </RelativeLayout>
 
         </androidx.cardview.widget.CardView>
@@ -154,7 +152,6 @@
                         android:gravity="center"
                         android:background="@drawable/under_background">
 
-                        <!-- Voltage Progress -->
                         <RelativeLayout
                             android:layout_marginEnd="16dp"
                             android:layout_width="120dp"
@@ -165,7 +162,7 @@
 
                             <ProgressBar
                                 android:layout_width="120dp"
-                                android:layout_height="110dp"
+                                android:layout_height="100dp"
                                 android:id="@+id/voltage_bar"
                                 style="?android:attr/progressBarStyleHorizontal"
                                 android:background="@drawable/circle_shape"
@@ -196,7 +193,7 @@
 
                             <ProgressBar
                                 android:layout_width="120dp"
-                                android:layout_height="110dp"
+                                android:layout_height="100dp"
                                 android:id="@+id/current_bar"
                                 style="?android:attr/progressBarStyleHorizontal"
                                 android:background="@drawable/circle_shape"
@@ -242,8 +239,8 @@
 
                         <com.airbnb.lottie.LottieAnimationView
                             android:id="@+id/logoanimation6"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_width="165dp"
+                            android:layout_height="153dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
@@ -261,99 +258,141 @@
                         android:layout_weight="0.5"
                         android:background="@drawable/under_background">
 
+                        <!--                        <RelativeLayout-->
+<!--                            android:id="@+id/layout1"-->
+<!--                            android:layout_width="100dp"-->
+<!--                            android:layout_height="match_parent"-->
+<!--                            app:layout_constraintBottom_toBottomOf="parent"-->
+<!--                            app:layout_constraintEnd_toEndOf="parent"-->
+<!--                            app:layout_constraintTop_toTopOf="parent" >-->
+<!--                     -->
+
+<!--                            <TextView-->
+<!--                                android:layout_marginStart="10dp"-->
+
+<!--                                android:id="@+id/tempTextView"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_marginTop="64dp"-->
+
+
+<!--                                android:fontFamily="@font/light"-->
+<!--                                android:gravity="start"-->
+<!--                                android:text="@string/temperature"-->
+
+<!--                                android:textColor="@color/white"-->
+
+<!--                                android:textSize="10sp"-->
+<!--                                android:textStyle="bold"-->
+
+<!--                                tools:ignore="SmallSp" />-->
+
+<!--                            <TextView-->
+<!--                                android:id="@+id/humTextView"-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:gravity="start"-->
+<!--                                android:layout_marginBottom="20dp"-->
+
+
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:layout_marginStart="10dp"-->
+<!--                                android:fontFamily="@font/light"-->
+<!--                                android:layout_alignParentBottom="true"-->
+
+<!--                                android:text="@string/humidity"-->
+<!--                                android:textColor="@color/white"-->
+<!--                                android:textSize="10sp"-->
+
+
                         <RelativeLayout
-                            android:id="@+id/layout1"
-                            android:layout_width="100dp"
-                            android:layout_height="match_parent"
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:layout_weight="0"
+                            android:gravity="center"
+                            android:padding="8dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" >
-                            <TextView
-                                android:layout_marginStart="10dp"
-                                android:layout_marginTop="16dp"
-                                android:id="@+id/Rain"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:gravity="start"
-                                android:fontFamily="@font/light"
-                                android:text="@string/rain"
-                                android:textColor="@color/white"
-                                android:textSize="10sp"
-                                android:textStyle="bold"
+                            app:layout_constraintHorizontal_bias="0.821"
+                            app:layout_constraintStart_toStartOf="parent"
+                            tools:ignore="MissingConstraints">
 
-                                tools:ignore="SmallSp" />
-
-                            <TextView
-                                android:layout_marginStart="10dp"
-
-                                android:id="@+id/tempTextView"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="64dp"
-
-
-                                android:fontFamily="@font/light"
-                                android:gravity="start"
-                                android:text="@string/temperature"
-
-                                android:textColor="@color/white"
-
-                                android:textSize="10sp"
-                                android:textStyle="bold"
-
-                                tools:ignore="SmallSp" />
+                            <ProgressBar
+                                android:id="@+id/Humidity_bar"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:background="@drawable/circle_shape"
+                                android:indeterminate="false"
+                                android:progressDrawable="@drawable/circular_progress_bar" />
 
                             <TextView
                                 android:id="@+id/humTextView"
                                 android:layout_width="wrap_content"
-                                android:gravity="start"
-                                android:layout_marginBottom="20dp"
-
-
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="10dp"
+                                android:layout_centerInParent="true"
                                 android:fontFamily="@font/light"
-                                android:layout_alignParentBottom="true"
-
-                                android:text="@string/humidity"
+                                android:gravity="center"
+                                android:text="@string/h"
                                 android:textColor="@color/white"
-                                android:textSize="10sp"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
 
-                                android:textStyle="bold"
 
-                                tools:ignore="SmallSp" />
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="76dp"
+                            android:layout_height="76dp"
+                            android:layout_weight="0"
+                            android:gravity="center"
+                            android:padding="8dp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHorizontal_bias="0.809"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            tools:ignore="MissingConstraints">
+
+                            <ProgressBar
+                                android:id="@+id/temperature_bar"
+                                style="?android:attr/progressBarStyleHorizontal"
+                                android:layout_width="70dp"
+                                android:layout_height="70dp"
+                                android:background="@drawable/circle_shape"
+                                android:indeterminate="false"
+                                android:progressDrawable="@drawable/circular_progress_bar" />
+
+                            <TextView
+                                android:id="@+id/tempTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerInParent="true"
+                                android:fontFamily="@font/light"
+                                android:gravity="center"
+                                android:text="@string/t"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
 
                         </RelativeLayout>
 
                         <com.airbnb.lottie.LottieAnimationView
-                            android:id="@+id/logoanimation10"
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
-                            android:layout_marginStart="8dp"
-                            app:layout_constraintBottom_toTopOf="@+id/logoanimation12"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:lottie_autoPlay="true"
-                            app:lottie_loop="true"
-                            app:lottie_rawRes="@raw/rain" />
-
-                        <com.airbnb.lottie.LottieAnimationView
                             android:id="@+id/logoanimation12"
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
-                            android:layout_marginStart="8dp"
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:layout_marginBottom="8dp"
                             app:layout_constraintBottom_toTopOf="@+id/logoanimation13"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:lottie_autoPlay="false"
+                            app:lottie_autoPlay="true"
                             app:lottie_loop="false"
                             app:lottie_rawRes="@raw/tempac" />
 
                         <com.airbnb.lottie.LottieAnimationView
                             android:id="@+id/logoanimation13"
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
 
-                            android:layout_marginStart="8dp"
-                            android:layout_marginBottom="5dp"
+                            android:layout_marginBottom="4dp"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:lottie_autoPlay="true"
@@ -388,7 +427,8 @@
                             android:text="@string/lights"
                             android:textColor="#FFFFFF"
                             android:textSize="20sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:ignore="RelativeOverlap" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -399,7 +439,8 @@
                             android:text="@string/units_4"
                             android:textColor="@color/white"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:ignore="RelativeOverlap" />
 
                         <TextView
 
@@ -424,13 +465,15 @@
                             android:text="@string/connected"
                             android:textColor="@color/white"
                             android:textSize="16sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:ignore="RelativeOverlap" />
 
                         <com.airbnb.lottie.LottieAnimationView
                             android:id="@+id/logoanimation5"
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="200dp"
+                            android:layout_alignParentEnd="true"
 
                             app:lottie_autoPlay="true"
                             app:lottie_loop="true"
@@ -507,6 +550,7 @@
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="200dp"
+                            android:layout_alignParentEnd="true"
 
                             app:lottie_autoPlay="true"
                             app:lottie_loop="true"
@@ -585,6 +629,7 @@
                             android:id="@+id/logoanimation8"
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
 
                             android:layout_marginStart="200dp"
                             app:lottie_autoPlay="true"
@@ -631,7 +676,8 @@
                             android:text="@string/units_4"
                             android:textColor="@color/white"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:ignore="RelativeOverlap" />
 
                         <TextView
 
@@ -661,6 +707,7 @@
                             android:id="@+id/logoanimation3"
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
 
                             android:layout_marginStart="200dp"
                             app:lottie_autoPlay="true"
@@ -692,7 +739,8 @@
                         android:layout_marginTop="10dp"
                         android:textStyle="bold"
                         android:textSize="20sp"
-                        android:textColor="#FFFFFF" />
+                        android:textColor="#FFFFFF"
+                        tools:ignore="RelativeOverlap" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -730,6 +778,7 @@
                             android:id="@+id/logoanimation2"
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
 
                             android:layout_marginStart="200dp"
                             app:lottie_autoPlay="true"

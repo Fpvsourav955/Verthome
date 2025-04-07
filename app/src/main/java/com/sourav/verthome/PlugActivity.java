@@ -3,8 +3,11 @@ package com.sourav.verthome;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -33,7 +36,21 @@ public class PlugActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_plug);
         ImageView aboutback5 = findViewById(R.id.aboutback5);
-        getWindow().setStatusBarColor(Color.parseColor("#6c5dd2"));
+        EdgeToEdge.enable(this);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController insetsController = getWindow().getInsetsController();
+            if (insetsController != null) {
+                insetsController.setSystemBarsAppearance(
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                );
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        }
+
         PlugOn =findViewById(R.id.PlugOn);
         switch1 = findViewById(R.id.Switch1);
         switch2 = findViewById(R.id.Switch2);
@@ -45,8 +62,7 @@ public class PlugActivity extends AppCompatActivity {
         plugidview.setText("Host_ID:"+host_id);
         if (host_id == null) {
             Toast.makeText(this, "Error: Host ID is missing!", Toast.LENGTH_LONG).show();
-            Log.e("LightActivity", "host_id is NULL! Returning to previous activity.");
-            finish(); // Close activity to prevent crash
+            finish();
             return;
         }
         database = FirebaseDatabase.getInstance("https://verthome-f7b0d-default-rtdb.firebaseio.com")
@@ -82,7 +98,6 @@ public class PlugActivity extends AppCompatActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Log.e("LightActivity", "Failed to read relay state", error.toException());
             }
         });
     }

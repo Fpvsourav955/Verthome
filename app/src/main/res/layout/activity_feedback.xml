@@ -34,7 +34,13 @@
             android:fontFamily="@font/light"/>
 
     </RelativeLayout>
-
+    <com.airbnb.lottie.LottieAnimationView
+        android:layout_gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        app:lottie_rawRes="@raw/feedbackanimation"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"/>
 
 
     <LinearLayout
@@ -46,10 +52,12 @@
 
 
         <TextView
+            android:fontFamily="@font/lexenddecabold"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/we_value_your_feedback"
             android:textSize="22sp"
+            android:textColor="@color/black"
             android:textStyle="bold"
             android:gravity="center"
             android:paddingBottom="10dp"/>

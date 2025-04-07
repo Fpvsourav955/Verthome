@@ -7,20 +7,19 @@ import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.database.Cursor;
-import android.graphics.Color;
+
 import android.location.Address;
 import android.location.Geocoder;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
+import android.view.View;
+import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
-
-
+import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
@@ -40,7 +39,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -49,11 +47,10 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class UnderHome extends AppCompatActivity {
-    private TextView greetingTextView, dateTextView, temperatureTextView, humidityTextView,Rain;
-    private ProgressBar voltage_bar,current_bar;
+    private TextView greetingTextView, dateTextView;
+    private ProgressBar voltage_bar,current_bar,Humidity_bar,temperature_bar;
     private TextView tempTextView, humTextView, voltTextView, currTextView;
     private DatabaseReference firebaseDatabase;
-    private boolean rainPreviouslyDetected = false;
     private final Handler handler = new Handler();
     private Runnable statusResetRunnable;
     private TextView lightstatus, fanstatus, plugstatus, tvstatus, acstatus;
@@ -61,12 +58,25 @@ public class UnderHome extends AppCompatActivity {
     private FusedLocationProviderClient fusedLocationClient;
     private TextView locationTextView;
     private static final int LOCATION_PERMISSION_REQUEST = 1;
-    private String selectedHostId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.parseColor("#6c5dd2"));
+        EdgeToEdge.enable(this);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController insetsController = getWindow().getInsetsController();
+            if (insetsController != null) {
+                insetsController.setSystemBarsAppearance(
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                );
+            }
+        } else {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        }
+
         setContentView(R.layout.activity_under_home);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
@@ -78,7 +88,6 @@ public class UnderHome extends AppCompatActivity {
         plugstatus = findViewById(R.id.plugstatus);
         tvstatus = findViewById(R.id.tvstatus);
         voltTextView = findViewById(R.id.voltTextView);
-        Rain = findViewById(R.id.Rain);
         currTextView = findViewById(R.id.currTextView);
         acstatus = findViewById(R.id.acstatus);
         greetingTextView = findViewById(R.id.greetingTextView);
@@ -87,12 +96,15 @@ public class UnderHome extends AppCompatActivity {
         humTextView = findViewById(R.id.humTextView);
         voltage_bar = findViewById(R.id.voltage_bar);
         current_bar = findViewById(R.id.current_bar);
+        Humidity_bar=findViewById(R.id.Humidity_bar);
+        temperature_bar=findViewById(R.id.temperature_bar);
 
         ImageView aboutback3 = findViewById(R.id.aboutback3);
         Intent intent = getIntent();
         String title = intent.getStringExtra("title");
         TextView home_title = findViewById(R.id.home_title);
         home_title.setText(String.valueOf(title));
+
 
         String host_id=intent.getStringExtra("host_id");
         if (host_id == null || host_id.isEmpty()) {
@@ -247,20 +259,27 @@ public class UnderHome extends AppCompatActivity {
             @Override
             public void onResponse(@NonNull Call<WeatherResponse> call, @NonNull Response<WeatherResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
-                    double temperature = response.body().getMain().getTemp();
-                    double windSpeedInMps = response.body().getWind().getSpeed();
+                    WeatherResponse weatherResponse = response.body();
+                    if (weatherResponse.getMain() != null) {
+                        double temperature = weatherResponse.getMain().getTemp();
+                        double windSpeedInMps = weatherResponse.getWind().getSpeed();
+                        double windSpeedInKph = windSpeedInMps * 3.6;
 
-                    double windSpeedInKph = windSpeedInMps * 3.6;
-                    locationTextView.setText(String.format("%s, %s°C\nWind Speed: %.2f km/h", areaName, temperature, windSpeedInKph));
+                        locationTextView.setText(String.format("%s, %.1f°C\nWind: %.2f km/h", areaName, temperature, windSpeedInKph));
+                    } else {
+                        locationTextView.setText("Error: Weather data is missing");
+                    }
                 } else {
                     locationTextView.setText("Failed to fetch weather data");
                 }
             }
+
             @SuppressLint("SetTextI18n")
             @Override
             public void onFailure(@NonNull Call<WeatherResponse> call, @NonNull Throwable t) {
                 locationTextView.setText("Error: " + t.getMessage());
             }
+
         });
     }
     @SuppressLint("SetTextI18n")
@@ -278,8 +297,7 @@ public class UnderHome extends AppCompatActivity {
 
 
     private void fetchSensorData() {
-        firebaseDatabase
-                .addValueEventListener(new ValueEventListener() {
+        firebaseDatabase.addValueEventListener(new ValueEventListener() {
             @SuppressLint("SetTextI18n")
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -291,39 +309,46 @@ public class UnderHome extends AppCompatActivity {
                     Object humObj = snapshot.child("humidity").getValue();
                     Object voltObj = snapshot.child("voltage").getValue();
                     Object currObj = snapshot.child("current").getValue();
-                    Object rainObj = snapshot.child("rain").getValue(); // Boolean value
 
                     String temperature = (tempObj != null) ? df.format(Double.parseDouble(tempObj.toString())) : "N/A";
-                    boolean isRaining = rainObj != null && Boolean.parseBoolean(rainObj.toString());
-                    String rainStatus = isRaining ? "Rain Detected" : "No Rain";
-
                     String humidity = (humObj != null) ? df.format(Double.parseDouble(humObj.toString())) : "N/A";
 
-                    double voltage = (voltObj != null) ? Double.parseDouble(voltObj.toString()) : 0;
-                    double current = (currObj != null) ? Double.parseDouble(currObj.toString()) : 0;
+
+                    double tempValue = (tempObj != null) ? Double.parseDouble(tempObj.toString()) : 0;
+                    double humValue = (humObj != null) ? Double.parseDouble(humObj.toString()) : 0;
+
+
+                    int voltage = (voltObj != null) ? (int) Double.parseDouble(voltObj.toString()) : 0;
+                    int current = (currObj != null) ? (int) Double.parseDouble(currObj.toString()) : 0;
+
+
                     voltage = Math.max(0, Math.min(240, voltage));
                     current = Math.max(0, Math.min(50, current));
-                    int voltageProgress = (int) ((voltage / 240) * 100);
-                    int currentProgress = (int) ((current / 50) * 100);
+                    tempValue = Math.max(0, Math.min(100, tempValue));
+                    humValue = Math.max(0, Math.min(100, humValue));
+
+                    int voltageProgress = (voltage * 100) / 240;
+                    int currentProgress = (current * 100) / 50;
+                    int temperatureProgress = (int) ((tempValue / 100) * 100);
+                    int humidityProgress = (int) ((humValue / 100) * 100);
+
                     voltage_bar.setProgress(voltageProgress);
                     current_bar.setProgress(currentProgress);
-
-
+                    temperature_bar.setProgress(temperatureProgress);
+                    Humidity_bar.setProgress(humidityProgress);
 
 
                     tempTextView.setText(temperature + "°C");
                     humTextView.setText(humidity + "%");
                     voltTextView.setText(voltage + "V");
                     currTextView.setText(current + "A");
-                    Rain.setText( rainStatus);
-
-
 
                     lightstatus.setText("Connected");
-                   acstatus.setText("Connected");
+                    acstatus.setText("Connected");
                     fanstatus.setText("Connected");
                     tvstatus.setText("Connected");
                     plugstatus.setText("Connected");
+
                     if (voltage < 200) {
                         sendVoltageNotification();
                     }
@@ -331,32 +356,20 @@ public class UnderHome extends AppCompatActivity {
                         sendCurrentNotification();
                     }
 
-                    if (isRaining && !rainPreviouslyDetected) {
-                        sendRainNotification();
-                        rainPreviouslyDetected = true;
-                    } else if (!isRaining) {
-
-
-                        rainPreviouslyDetected = false;
-                    }
-
-
-
                 } else {
-                   setDisconnectedStatus();
+                    setDisconnectedStatus();
                 }
             }
 
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-
-                        setDisconnectedStatus();
-                    }
-
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                setDisconnectedStatus();
+            }
         });
         resetDisconnectionTimer();
-
     }
+
+
     private void sendNotification(String channelId, String channelName, String title, String message,int iconResId) {
         NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
 

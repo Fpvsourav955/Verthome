@@ -69,3 +69,40 @@
 -optimizationpasses 5
 -repackageclasses
 -dontpreverify
+# Keep Retrofit models (POJOs)
+-keep class com.sourav.verthome.model.** { *; }
+-keep class retrofit2.** { *; }
+-keep class com.google.gson.** { *; }
+-keepattributes Signature
+-keepclassmembers class com.sourav.verthome.Feedback { *; }
+-keepattributes *Annotation*
+-keep class com.google.firebase.** { *; }
+-keepnames class com.google.firebase.**
+# Keep Retrofit API interfaces
+-keep interface com.sourav.verthome.api.** { *; }
+
+# Keep model classes (WeatherResponse, etc.)
+-keep class com.sourav.verthome.** { *; }
+
+# Keep Gson annotations
+-keepattributes *Annotation*
+
+# Keep Retrofit & Gson from obfuscation
+-dontwarn retrofit2.**
+-dontwarn com.google.gson.**
+-keep class retrofit2.** { *; }
+-keep class com.google.gson.** { *; }
+
+# Firebase
+-keep class com.google.firebase.** { *; }
+-dontwarn com.google.firebase.**
+-keep class androidx.lifecycle.** { *; }
+# AndroidX WorkManager
+-keep class androidx.work.** { *; }
+-dontwarn androidx.work.**
+
+# Play Services (Google Auth, Maps, Location)
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
+
+

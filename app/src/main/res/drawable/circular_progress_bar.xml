@@ -8,8 +8,8 @@
         android:thickness="6dp"
         android:useLevel="true">
     <gradient android:angle="0"
-        android:startColor="#f5a2b9"
-        android:endColor="#f5a2b9"
+        android:startColor="#FD8EAE"
+        android:endColor="#FD8EAE"
         android:type="sweep"
         android:useLevel="false"/>
     </shape>

@@ -11,8 +11,8 @@ android {
         applicationId = "com.sourav.verthome"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.2"
+        versionCode = 6
+        versionName = "1.6"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -48,23 +48,27 @@ dependencies {
         implementation (libs.firebase.auth)
         implementation (libs.firebase.database)
         implementation (libs.material)
-    implementation ("androidx.work:work-runtime:2.7.1")
+    implementation ("androidx.browser:browser:1.8.0")
+    implementation ("com.google.android.play:app-update:2.1.0")
 
-    implementation ("androidx.activity:activity-ktx:1.10.0")
+    implementation ("androidx.work:work-runtime:2.10.0")
+
+
+    implementation ("androidx.activity:activity-ktx:1.10.1")
         implementation (libs.androidx.constraintlayout.v221)
 
-        implementation (libs.firebase.bom.v33100)
+        implementation (platform(libs.firebase.bom.v33100))
 
         implementation (libs.gms.play.services.auth)
         implementation (libs.play.services.maps)
         implementation (libs.gms.play.services.location)
         implementation (libs.lottie)
-        implementation ("de.hdodenhof:circleimageview:3.1.0")
+        implementation (libs.circleimageview)
         implementation ("androidx.cardview:cardview:1.0.0")
-        implementation ("androidx.credentials:credentials:1.3.0")
+        implementation ("androidx.credentials:credentials:1.5.0")
         implementation ("com.squareup.retrofit2:retrofit:2.9.0")
         implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
-    implementation ("com.google.firebase:firebase-messaging-directboot:24.1.0")
+    implementation ("com.google.firebase:firebase-messaging-directboot:24.1.1")
 
         implementation (libs.glide)
         implementation (libs.glide.transformations)

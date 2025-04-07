@@ -66,7 +66,7 @@ public class SensorService extends Service {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    Log.d("Firebase", "Data found!");
+
 
                     double voltage = 0, current = 0;
                     boolean isRaining = false;
@@ -104,14 +104,12 @@ public class SensorService extends Service {
                     } else if (!isRaining) {
                         rainPreviouslyDetected = false;
                     }
-                } else {
-                    Log.d("Firebase", "No data found");
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Log.e("Firebase", "Error: " + error.getMessage());
+
             }
         };
 
