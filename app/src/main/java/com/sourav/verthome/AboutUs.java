@@ -31,6 +31,7 @@ public class AboutUs extends AppCompatActivity {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
+
         setContentView(R.layout.activity_about_us);
         verthomeback= findViewById(R.id.about2back);
         verthomeback.setOnClickListener(v-> {

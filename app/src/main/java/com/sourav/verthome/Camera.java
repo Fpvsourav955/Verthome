@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -26,11 +25,8 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-import java.util.Objects;
-
 public class Camera extends AppCompatActivity {
     private WebView webView;
-    private ImageView copyIcon;
     private TextView copyableText;
     private DatabaseReference databaseReference;
 
@@ -41,7 +37,7 @@ public class Camera extends AppCompatActivity {
         setContentView(R.layout.activity_camera);
 
         copyableText = findViewById(R.id.copyable_text);
-        copyIcon = findViewById(R.id.copy_icon);
+        ImageView copyIcon = findViewById(R.id.copy_icon);
         webView = findViewById(R.id.webview);
 
         databaseReference = FirebaseDatabase.getInstance().getReference("devices/123/camera/url");

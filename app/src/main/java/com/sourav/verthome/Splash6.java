@@ -42,6 +42,7 @@ public class Splash6 extends AppCompatActivity {
             @Override
             public void run() {
                 Intent intent=new Intent(Splash6.this, TvActivity.class);
+                intent.putExtra("host_id1",host_id);
                 startActivity(intent);
                 finish();
             }

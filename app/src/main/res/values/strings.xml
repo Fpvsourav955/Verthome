@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">VerThome</string>
+    <string name="app_name">Verthome</string>
     <string name="web_client_id">561675601566-jv4lgc2lldpopv4jas4pj6drn5fp1mi6.apps.googleusercontent.com</string>
     <string name="your_life_seamlessly_automated">Your Life, Seamlessly Automated.</string>
     <string name="welcome_to_verthome">Welcome To Verthome,</string>
@@ -148,15 +148,16 @@
     <string name="verthome_is_the_ultimate_companion_for_your_smart_home_giving_you_complete_control_and_security_at_your_fingertips_acting_as_your_home_s_master_control_hub_it_lets_you_remotely_manage_appliances_adjust_camera_angles_and_monitor_real_time_video_feeds_ensuring_everything_runs_smoothly_whether_you_re_at_home_or_away_n_nwith_built_in_smart_security_features_verthome_continuously_tracks_movement_outside_your_home_and_alerts_you_instantly_if_any_unusual_activity_is_detected_whether_it_s_your_backyard_garden_or_entrance_you_ll_always_know_what_s_happening_if_no_one_is_home_verthome_records_and_stores_detected_events_so_you_can_review_them_anytime_n_ndesigned_for_ease_of_use_the_app_provides_seamless_remote_access_allowing_you_to_control_and_automate_devices_with_just_a_few_taps_from_switching_lights_and_appliances_on_or_off_to_monitoring_live_feeds_verthome_keeps_you_connected_to_your_home_no_matter_where_you_are_n_nstay_in_control_stay_secure_and_experience_the_future_of_home_automation_with_verthome">Verthome is the ultimate companion for your smart home, giving you complete control and security at your fingertips. Acting as your home\'s master control hub, it lets you remotely manage appliances, adjust camera angles, and monitor real-time video feeds, ensuring everything runs smoothly whether you\'re at home or away.\n\nWith built-in smart security features, Verthome continuously tracks movement outside your home and alerts you instantly if any unusual activity is detected. Whether it\'s your backyard, garden, or entrance, you’ll always know what\'s happening. If no one is home, Verthome records and stores detected events, so you can review them anytime.\n\nDesigned for ease of use, the app provides seamless remote access, allowing you to control and automate devices with just a few taps. From switching lights and appliances on or off to monitoring live feeds, Verthome keeps you connected to your home no matter where you are.\n\nStay in control, stay secure, and experience the future of home automation with Verthome.</string>
     <string name="t">T--</string>
     <string name="h">H--</string>
-    <string name="version_1_2">Version 1.2</string>
+
     <string name="search_or_enter_url">Search or enter URL</string>
     <string name="long_press_to_copy_this_text">Long press to copy this text</string>
     <string name="copy">Copy</string>
     <string name="loading">Loading...</string>
     <string name="id">ID</string>
-    <string name="version_1_3">version 1.3</string>
-    <string name="Version_1_3" />
-    <!-- res/values/ids.xml -->
+    <string name="post">POST</string>
+    <string name="version_1_6">Version 1.6</string>
+    <string name="connecting">Connecting...</string>
+
 
     <item name="home1" type="id" />
     <item name="home2" type="id" />

@@ -10,8 +10,6 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.activity.result.ActivityResult;
-import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -40,10 +38,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         EdgeToEdge.enable(this);
 
-        // Register activity result launcher before using it
         registerActivityResultLauncher();
 
-        // UI Customization for Status Bar
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController insetsController = getWindow().getInsetsController();
@@ -57,10 +53,8 @@ public class MainActivity extends AppCompatActivity {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
-        // Check for app update
         checkForInAppUpdate();
 
-        // Check for first-time launch
         SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         boolean isFirstLaunch = preferences.getBoolean(FIRST_LAUNCH_KEY, true);
 
@@ -69,8 +63,6 @@ public class MainActivity extends AppCompatActivity {
             finish();
             return;
         }
-
-        // Set up "Get Started" button click
         ImageView getStartButton = findViewById(R.id.imageView4);
         getStartButton.setOnClickListener(v -> {
             SharedPreferences.Editor editor = preferences.edit();

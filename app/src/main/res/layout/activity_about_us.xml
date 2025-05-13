@@ -71,7 +71,7 @@
                 android:id="@+id/appVersion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Version 1.5"
+                android:text="@string/version_1_6"
                 android:textSize="14sp"
                 android:textColor="@color/black"
                 android:gravity="center"

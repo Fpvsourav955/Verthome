@@ -258,50 +258,7 @@
                         android:layout_weight="0.5"
                         android:background="@drawable/under_background">
 
-                        <!--                        <RelativeLayout-->
-<!--                            android:id="@+id/layout1"-->
-<!--                            android:layout_width="100dp"-->
-<!--                            android:layout_height="match_parent"-->
-<!--                            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                            app:layout_constraintEnd_toEndOf="parent"-->
-<!--                            app:layout_constraintTop_toTopOf="parent" >-->
-<!--                     -->
 
-<!--                            <TextView-->
-<!--                                android:layout_marginStart="10dp"-->
-
-<!--                                android:id="@+id/tempTextView"-->
-<!--                                android:layout_width="wrap_content"-->
-<!--                                android:layout_height="wrap_content"-->
-<!--                                android:layout_marginTop="64dp"-->
-
-
-<!--                                android:fontFamily="@font/light"-->
-<!--                                android:gravity="start"-->
-<!--                                android:text="@string/temperature"-->
-
-<!--                                android:textColor="@color/white"-->
-
-<!--                                android:textSize="10sp"-->
-<!--                                android:textStyle="bold"-->
-
-<!--                                tools:ignore="SmallSp" />-->
-
-<!--                            <TextView-->
-<!--                                android:id="@+id/humTextView"-->
-<!--                                android:layout_width="wrap_content"-->
-<!--                                android:gravity="start"-->
-<!--                                android:layout_marginBottom="20dp"-->
-
-
-<!--                                android:layout_height="wrap_content"-->
-<!--                                android:layout_marginStart="10dp"-->
-<!--                                android:fontFamily="@font/light"-->
-<!--                                android:layout_alignParentBottom="true"-->
-
-<!--                                android:text="@string/humidity"-->
-<!--                                android:textColor="@color/white"-->
-<!--                                android:textSize="10sp"-->
 
 
                         <RelativeLayout
@@ -452,7 +409,8 @@
                             android:text="@string/connection_status"
                             android:textColor="@color/white"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:ignore="RelativeOverlap" />
 
                         <TextView
 
@@ -628,9 +586,9 @@
                         <com.airbnb.lottie.LottieAnimationView
                             android:id="@+id/logoanimation8"
                             android:layout_width="120dp"
+
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-
                             android:layout_marginStart="200dp"
                             app:lottie_autoPlay="true"
                             app:lottie_loop="true"
@@ -779,7 +737,6 @@
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-
                             android:layout_marginStart="200dp"
                             app:lottie_autoPlay="true"
                             app:lottie_loop="true"

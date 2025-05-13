@@ -35,10 +35,6 @@ public class ProfileActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profile);
         EdgeToEdge.enable(this);
 
-        EdgeToEdge.enable(this);
-
-        getWindow().setStatusBarColor(Color.parseColor("#6c5dd2"));
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             WindowInsetsController insetsController = getWindow().getInsetsController();
             if (insetsController != null) {

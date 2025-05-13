@@ -32,6 +32,7 @@ public class AboutSourav extends AppCompatActivity {
         } else {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
+
         setContentView(R.layout.activity_about_sourav);
         soDescription1=findViewById(R.id.soDescription1);
         back3=findViewById(R.id.back3);
