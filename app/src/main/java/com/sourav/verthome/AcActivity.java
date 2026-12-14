@@ -2,11 +2,10 @@ package com.sourav.verthome;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,6 +16,9 @@ import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -29,6 +31,7 @@ public class AcActivity extends AppCompatActivity {
     TextView Acon,AcIdView;
     private DatabaseReference database;
     private int acOnCount=0;
+    private AdView adView;
 
     @SuppressLint("SetTextI18n")
     @Override
@@ -49,8 +52,8 @@ public class AcActivity extends AppCompatActivity {
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
-
         setContentView(R.layout.activity_ac);
+        loadBanner();
         Acon=findViewById(R.id.Acon);
         AcIdView=findViewById(R.id.AcIdView);
         aboutback6 = findViewById(R.id.aboutback6);
@@ -73,9 +76,7 @@ public class AcActivity extends AppCompatActivity {
         setupToggleButton(toggle2, "relay6");
         fetchRelayState();
 
-        aboutback6.setOnClickListener(view -> {
-           finish();
-        });
+        aboutback6.setOnClickListener(view -> finish());
     }
     private void setupToggleButton(ToggleButton toggleButton, String relayKey) {
         toggleButton.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -86,7 +87,7 @@ public class AcActivity extends AppCompatActivity {
     private void fetchRelayState() {
         database.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public void onDataChange(DataSnapshot snapshot) {
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
                     Boolean relay1State = snapshot.child("relay5").getValue(Boolean.class);
                     Boolean relay2State = snapshot.child("relay6").getValue(Boolean.class);
@@ -114,5 +115,16 @@ public class AcActivity extends AppCompatActivity {
             acOnCount--;
         }
         Acon.setText("Fan On:" + acOnCount);
+    }
+    private void loadBanner() {
+        if (adView == null) {
+            adView = new AdView(this);
+            adView.setAdSize(AdSize.BANNER);
+            String AD_UNIT_ID_BANNER = "ca-app-pub-9627213745473270/4885151625";
+            adView.setAdUnitId(AD_UNIT_ID_BANNER); // Set only once
+            ((ViewGroup) findViewById(R.id.adView)).addView(adView);
+        }
+        AdRequest adRequest = new AdRequest.Builder().build();
+        adView.loadAd(adRequest);
     }
 }

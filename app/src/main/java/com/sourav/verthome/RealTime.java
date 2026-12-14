@@ -3,11 +3,15 @@ package com.sourav.verthome;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.database.Cursor;
-import android.graphics.Color;
 import android.os.Build;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsetsController;
 import android.widget.TextView;
 
@@ -34,8 +38,10 @@ public class   RealTime extends AppCompatActivity implements NavigationView.OnNa
     private DrawerLayout drawerLayout;
     private CustomAdapter customAdapter;
     private DatabaseHelper vert_home1;
+    private AdView adView;
     private TextView Titleadd, addressadd, hostid;
     private ArrayList<String> title, address, host_id, id;
+    private  static  String TEST_AD_UNIT_ID_BANNER= "ca-app-pub-3940256099942544/9214589741";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,6 +65,8 @@ public class   RealTime extends AppCompatActivity implements NavigationView.OnNa
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ActivityCompat.requestPermissions(this, new String[]{"android.permission.POST_NOTIFICATIONS"}, 101);
         }
+        loadBanner();
+
 
 
         FloatingActionButton fab = findViewById(R.id.fab);
@@ -102,42 +110,48 @@ public class   RealTime extends AppCompatActivity implements NavigationView.OnNa
     @SuppressLint("NonConstantResourceId")
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
-        switch (menuItem.getItemId()) {
 
-            case R.id.nav_home1:
-                Intent intent1 = new Intent(RealTime.this,HomeActivity.class);
-                startActivity(intent1);
-                finish();
+        int id = menuItem.getItemId();
 
+        if (id == R.id.nav_home1) {
 
-                break;
+            Intent intent1 = new Intent(RealTime.this, HomeActivity.class);
+            startActivity(intent1);
+            finish();
 
-            case R.id.logout:
-                FirebaseAuth.getInstance().signOut();
-                Intent intent = new Intent(RealTime.this, LoginActivity.class);
-                startActivity(intent);
-                finish();
-                break;
-            case R.id.nav_profile:
-                Intent profileIntent = new Intent(RealTime.this, ProfileActivity.class);
-                startActivity(profileIntent);
-                break;
-            case R.id.Devteam:
-                Intent teamIntent = new Intent(RealTime.this, TeamActivity.class);
-                startActivity(teamIntent);
-                break;
-            case  R.id.Feedback:
-                Intent feedbackIntent = new Intent(RealTime.this, Feedback.class);
-                startActivity(feedbackIntent);
-                break;
-            case R.id.nav_email:
-                Intent email11=new Intent(RealTime.this, EmailPhone.class);
-                startActivity(email11);
-                break;
-            case R.id.AboutVerthome:
-                Intent verthomus= new Intent(RealTime.this, AboutUs.class);
-                startActivity(verthomus);
+        } else if (id == R.id.logout) {
+
+            FirebaseAuth.getInstance().signOut();
+            Intent intent = new Intent(RealTime.this, LoginActivity.class);
+            startActivity(intent);
+            finish();
+
+        } else if (id == R.id.nav_profile) {
+
+            Intent profileIntent = new Intent(RealTime.this, ProfileActivity.class);
+            startActivity(profileIntent);
+
+        } else if (id == R.id.Devteam) {
+
+            Intent teamIntent = new Intent(RealTime.this, TeamActivity.class);
+            startActivity(teamIntent);
+
+        } else if (id == R.id.Feedback) {
+
+            Intent feedbackIntent = new Intent(RealTime.this, Feedback.class);
+            startActivity(feedbackIntent);
+
+        } else if (id == R.id.nav_email) {
+
+            Intent emailIntent = new Intent(RealTime.this, EmailPhone.class);
+            startActivity(emailIntent);
+
+        } else if (id == R.id.AboutVerthome) {
+
+            Intent aboutIntent = new Intent(RealTime.this, AboutUs.class);
+            startActivity(aboutIntent);
         }
+
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;
     }
@@ -181,5 +195,16 @@ public class   RealTime extends AppCompatActivity implements NavigationView.OnNa
         }
 
 
+    }
+    private void loadBanner() {
+        if (adView == null) {
+            adView = new AdView(this);
+            adView.setAdSize(AdSize.BANNER);
+            String AD_UNIT_ID_BANNER = "ca-app-pub-9627213745473270/8602186731";
+            adView.setAdUnitId(AD_UNIT_ID_BANNER); // Set only once
+            ((ViewGroup) findViewById(R.id.adView)).addView(adView);
+        }
+        AdRequest adRequest = new AdRequest.Builder().build();
+        adView.loadAd(adRequest);
     }
 }

@@ -1,6 +1,7 @@
 package com.sourav.verthome;
 
 import android.annotation.SuppressLint;
+import android.app.Application;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.os.Build;
@@ -52,7 +53,6 @@ public class SplashActivity extends AppCompatActivity {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         setContentView(R.layout.activity_splash);
 
-        // Initialize update manager
         checkForInAppUpdate();
 
         new Handler().postDelayed(() -> {

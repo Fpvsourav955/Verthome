@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "com.sourav.verthome"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.sourav.verthome"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 7
-        versionName = "1.7"
+        targetSdk = 36
+        versionCode = 10
+        versionName = "2.0"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -21,18 +21,16 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
+
         debug {
             isMinifyEnabled = false
             isShrinkResources = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
         }
     }
 
@@ -48,13 +46,13 @@ dependencies {
         implementation (libs.firebase.auth)
         implementation (libs.firebase.database)
         implementation (libs.material)
-    implementation ("androidx.browser:browser:1.8.0")
-    implementation ("com.google.android.play:app-update:2.1.0")
+    implementation ("androidx.browser:browser:1.10.0")
+    implementation (libs.app.update)
 
-    implementation ("androidx.work:work-runtime:2.10.0")
+    implementation ("androidx.work:work-runtime:2.11.2")
+    implementation("com.google.android.gms:play-services-ads:25.4.0")
 
-
-    implementation ("androidx.activity:activity-ktx:1.10.1")
+    implementation ("androidx.activity:activity-ktx:1.13.0")
         implementation (libs.androidx.constraintlayout.v221)
 
         implementation (platform(libs.firebase.bom.v33100))
@@ -64,11 +62,12 @@ dependencies {
         implementation (libs.gms.play.services.location)
         implementation (libs.lottie)
         implementation (libs.circleimageview)
+
         implementation ("androidx.cardview:cardview:1.0.0")
-        implementation ("androidx.credentials:credentials:1.5.0")
-        implementation ("com.squareup.retrofit2:retrofit:2.9.0")
-        implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
-    implementation ("com.google.firebase:firebase-messaging-directboot:24.1.1")
+        implementation (libs.androidx.credentials)
+        implementation (libs.retrofit)
+        implementation (libs.converter.gson)
+    implementation ("com.google.firebase:firebase-messaging-directboot:25.1.1")
 
         implementation (libs.glide)
         implementation (libs.glide.transformations)
@@ -76,7 +75,7 @@ dependencies {
     implementation(libs.firebase.messaging)
     annotationProcessor (libs.compiler)
         testImplementation ("junit:junit:4.13.2")
-        androidTestImplementation ("androidx.test.ext:junit:1.2.1")
+        androidTestImplementation ("androidx.test.ext:junit:1.3.0")
         androidTestImplementation (libs.espresso.core)
 }
     

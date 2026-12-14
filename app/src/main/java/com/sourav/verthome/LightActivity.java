@@ -2,12 +2,11 @@ package com.sourav.verthome;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.database.Cursor;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsetsController;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -18,6 +17,10 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
 
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -29,8 +32,9 @@ public class LightActivity extends AppCompatActivity {
     private DatabaseReference database;
     private TextView lightstatus;
     TextView hostIdview;
-    private  SwitchCompat lightSwitch1,lightSwitch2,lightSwitch3,lightSwitch4;
-
+    private AdView adView;
+    private  SwitchCompat lightSwitch1;
+    private SwitchCompat lightSwitch2;
 
 
     private TextView Lighton;
@@ -39,7 +43,6 @@ public class LightActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         EdgeToEdge.enable(this);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -56,7 +59,7 @@ public class LightActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_light);
-
+        MobileAds.initialize(this, initializationStatus -> loadBanner());
         hostIdview=findViewById(R.id.hostIdview);
         aboutback3=findViewById(R.id.aboutback3);
         Intent intent2 = getIntent();
@@ -64,7 +67,7 @@ public class LightActivity extends AppCompatActivity {
         hostIdview.setText("Host_ID:"+host_id);
 
         if (host_id == null) {
-            Toast.makeText(this, "Error: Host ID is missing!", Toast.LENGTH_LONG).show();;
+            Toast.makeText(this, "Error: Host ID is missing!", Toast.LENGTH_LONG).show();
             finish();
             return;
         }
@@ -74,8 +77,8 @@ public class LightActivity extends AppCompatActivity {
 
          lightSwitch1 = findViewById(R.id.lightSwitch1);
          lightSwitch2 = findViewById(R.id.lightSwitch2);
-        lightSwitch3 = findViewById(R.id.lightSwitch3);
-         lightSwitch4 = findViewById(R.id.lightSwitch4);
+        SwitchCompat lightSwitch3 = findViewById(R.id.lightSwitch3);
+        SwitchCompat lightSwitch4 = findViewById(R.id.lightSwitch4);
         Lighton= findViewById(R.id.Lighton);
         lightSwitch1.setOnCheckedChangeListener((buttonView, isChecked) -> updateLightCount(isChecked));
         lightSwitch2.setOnCheckedChangeListener((buttonView, isChecked) -> updateLightCount(isChecked));
@@ -85,10 +88,7 @@ public class LightActivity extends AppCompatActivity {
         setupSwitch(lightSwitch2, "relay2");
         fetchRelayState();
 
-        aboutback3.setOnClickListener(v -> {
-
-            finish();
-        });
+        aboutback3.setOnClickListener(v -> finish());
 
     }
     private void setupSwitch(SwitchCompat lightSwitch, String relayKey) {
@@ -100,7 +100,7 @@ public class LightActivity extends AppCompatActivity {
     private void fetchRelayState() {
         database.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public void onDataChange(DataSnapshot snapshot) {
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
                     Boolean relay1State = snapshot.child("relay1").getValue(Boolean.class);
                     Boolean relay2State = snapshot.child("relay2").getValue(Boolean.class);
@@ -127,5 +127,16 @@ public class LightActivity extends AppCompatActivity {
             lightOnCount--;
         }
         Lighton.setText("Light On:" + lightOnCount);
+    }
+    private void loadBanner() {
+        if (adView == null) {
+            adView = new AdView(this);
+            adView.setAdSize(AdSize.BANNER);
+            String AD_UNIT_ID_BANNER = "ca-app-pub-9627213745473270/8602186731";
+            adView.setAdUnitId(AD_UNIT_ID_BANNER); // Set only once
+            ((ViewGroup) findViewById(R.id.adView)).addView(adView);
+        }
+        AdRequest adRequest = new AdRequest.Builder().build();
+        adView.loadAd(adRequest);
     }
 }

@@ -24,6 +24,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.ads.MobileAds;
+
 import java.util.ArrayList;
 
 public class HomeActivity extends AppCompatActivity {
@@ -52,7 +54,12 @@ public class HomeActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_home);
+        new Thread(
+                () -> {
 
+                    MobileAds.initialize(this, initializationStatus -> {});
+                })
+                .start();
         RecyclerView recyclerView = findViewById(R.id.recycleView);
         aboutback2=findViewById(R.id.aboutback2);
         aboutback2.setOnClickListener(v -> {
